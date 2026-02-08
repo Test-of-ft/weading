@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শুভ বিবাহ | Royal Feast</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --maroon:#5a0000;
+ --gold:#d4af37;
+ --paper1:#f8edd4;
+ --paper2:#f1dfb8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{font-family:'Tiro Bangla',serif;background:radial-gradient(circle,#fffaf0,#ffe8c4);overflow-x:hidden}
+body.locked{height:100vh;overflow:hidden}
+
+.leaf{
+ position:fixed;top:0;height:100vh;z-index:9998;
+ filter:drop-shadow(0 0 15px rgba(0,0,0,.35));
+ animation:leafSway 5s ease-in-out infinite alternate;
+}
+.left-leaf{left:-40px;transform:rotate(-6deg)}
+.right-leaf{right:-40px;transform:scaleX(-1) rotate(-6deg)}
+@keyframes leafSway{from{transform:translateY(0) rotate(-6deg)}to{transform:translateY(12px) rotate(4deg)}}
+
+.sparkle{position:fixed;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:twinkle 3s infinite ease-in-out;opacity:.6}
+@keyframes twinkle{0%,100%{transform:scale(.5);opacity:.3}50%{transform:scale(1.4);opacity:1}}
+
+.petal{position:fixed;top:-20px;width:15px;height:15px;background:radial-gradient(circle,#ffb6c1,#ff69b4);border-radius:50% 50% 50% 0;transform:rotate(45deg);animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.shutter-container{position:fixed;inset:0;z-index:9999}
+.shutter{
+ width:100%;height:50%;
+ background:linear-gradient(120deg,#5a0000,#7a0000,#5a0000);
+ border:4px solid var(--gold);
+ display:flex;justify-content:center;align-items:center;
+ box-shadow:inset 0 0 60px rgba(0,0,0,.6);
+ transition:transform 2.2s cubic-bezier(.4,0,.2,1);
+}
+.shutter-top{transform-origin:top}
+.shutter-bottom{transform-origin:bottom}
+.open-gates .shutter-top{transform:translateY(-110%)}
+.open-gates .shutter-bottom{transform:translateY(110%)}
+
+#seal-btn{
+ position:absolute;top:50%;left:50%;
+ transform:translate(-50%,-50%);
+ width:150px;height:150px;border-radius:50%;
+ background:radial-gradient(circle,var(--gold),#b8860b);
+ border:6px solid white;z-index:10000;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ color:var(--maroon);font-weight:bold;cursor:pointer;
+ box-shadow:0 0 25px var(--gold),0 0 60px rgba(255,215,0,.6);
+ animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.08)}}
+
+#main-wrapper{opacity:0;padding:20px 10px;display:flex;justify-content:center;transition:opacity 1s ease}
+.reveal-content #main-wrapper{opacity:1}
+
+.invitation-card{
+ max-width:520px;width:100%;background:white;border-radius:10px;
+ box-shadow:0 0 30px rgba(212,175,55,.4);overflow:hidden;margin-bottom:50px;
+}
+
+.banner-img{width:100%;height:260px;object-fit:cover;border-bottom:4px solid var(--gold)}
+.card-content{padding:25px 20px;text-align:center}
+
+.welcome-text{color:var(--gold);font-size:1.3rem;margin-bottom:10px}
+h1{font-family:'Great Vibes',cursive;font-size:2.8rem;color:var(--maroon)}
+.shubho{color:var(--gold);font-size:1.4rem;margin:15px 0 20px}
+
+#menuContainer{
+ margin-top:10px;
+ padding:15px 10px;
+ background:linear-gradient(to bottom,var(--paper1),var(--paper2));
+ border-radius:8px;
+ box-shadow:inset 0 0 20px rgba(0,0,0,.08);
+ border:2px solid #e2c98c;
+}
+
+.menu-title{
+ text-align:center;
+ font-family:'Great Vibes',cursive;
+ font-size:2rem;
+ color:#7a0000;
+ margin-bottom:10px;
+}
+.menu-title::after{
+ content:"";
+ display:block;
+ height:2px;width:60%;
+ margin:8px auto 0;
+ background:linear-gradient(to right,transparent,var(--gold),transparent);
+}
+
+.menu-row{
+ display:flex;justify-content:space-between;
+ padding:10px 5px;
+ border-bottom:1px solid rgba(180,140,70,.35);
+ opacity:0;transform:translateY(20px);
+ transition:.5s ease;
+}
+.menu-row.visible{opacity:1;transform:translateY(0)}
+.menu-row:last-child{border-bottom:none}
+
+.bn-name{color:#4a0404;font-weight:bold}
+.en-name{color:#9c7b3f;font-size:.85rem;font-style:italic}
+
+.music-fab{position:fixed;bottom:20px;right:20px;width:48px;height:48px;border-radius:50%;background:var(--maroon);color:white;border:2px solid var(--gold);display:flex;justify-content:center;align-items:center;cursor:pointer;z-index:10001}
+</style>
+</head>
+<body class="locked">
+
+<img src="https://pngimg.com/uploads/banana_leaf/banana_leaf_PNG12.png" class="leaf left-leaf">
+<img src="https://pngimg.com/uploads/banana_leaf/banana_leaf_PNG12.png" class="leaf right-leaf">
+
+<div class="shutter-container" id="gates">
+<div class="shutter shutter-top"></div>
+<div class="shutter shutter-bottom"></div>
+<div id="seal-btn" onclick="openInvitation()">
+<span style="font-size:1.4rem;">নিমন্ত্রণ</span>
+<span style="font-size:.8rem;">OPEN</span>
+</div>
+</div>
+
+<audio id="bgAudio" loop preload="auto">
+<source src="wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<div id="main-wrapper">
+<div class="invitation-card">
+<img src="https://i.pinimg.com/474x/05/08/bf/0508bf4bccfdc9afd76d89e74f908f60.jpg" class="banner-img">
+<div class="card-content">
+<div class="welcome-text">শুভ বিবাহের নিমন্ত্রণ</div>
+<h1>Royal Feast</h1>
+<div class="shubho">❃ শুভ বিবাহ ❃</div>
+
+<div id="menuContainer">
+<div class="menu-title">রাজকীয় ভোজ তালিকা</div>
+</div>
+
+<div style="margin-top:25px;color:var(--gold);font-size:1.5rem;">❦ ধন্যবাদ ❦</div>
+</div>
+</div>
+</div>
+
+<div class="music-fab" onclick="toggleAudio()">🎵</div>
+
+<script>
+for(let i=0;i<25;i++){let s=document.createElement('div');s.className='sparkle';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';document.body.appendChild(s);}
+setInterval(()=>{let p=document.createElement('div');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=4+Math.random()*4+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),8000);},500);
+
+const menuData=[{b:"সালাদ",e:"Garden Salad"},{b:"কাসুন্দি",e:"Kashundi"},{b:"ভেজ কাটলেট",e:"Veg Cutlet"},{b:"কাবলি চানা",e:"Chana Masala"},{b:"নান",e:"Butter Naan"},{b:"মিক্স ভেজ",e:"Mix Veg"},{b:"পোলাও",e:"Basanti Polaw"},{b:"মটন কষা",e:"Mutton Kosha"},{b:"চাটনি",e:"Sweet Chatni"},{b:"পাপড়",e:"Papad"},{b:"রাজভোগ",e:"Rajbhog"},{b:"রসগোল্লা",e:"Rasgulla"},{b:"আইসক্রিম",e:"Ice Cream"},{b:"পাস পাস",e:"Pass Pass"}];
+
+function openInvitation(){
+document.getElementById('gates').classList.add('open-gates');
+document.body.classList.remove('locked');
+document.body.classList.add('reveal-content');
+document.getElementById('bgAudio').play().catch(()=>{});
+setTimeout(()=>{document.getElementById('gates').style.display='none'},2200);
+loadMenu();
+}
+
+function loadMenu(){
+const list=document.getElementById('menuContainer');
+menuData.forEach((item,i)=>{
+let row=document.createElement('div');
+row.className='menu-row';
+row.innerHTML=`<span class="bn-name">${item.b}</span><span class="en-name">${item.e}</span>`;
+list.appendChild(row);
+setTimeout(()=>row.classList.add('visible'),400+i*120);
+});
+}
+
+function toggleAudio(){const a=document.getElementById('bgAudio');a.paused?a.play():a.pause();}
+</script>
+
+</body>
+</html>
